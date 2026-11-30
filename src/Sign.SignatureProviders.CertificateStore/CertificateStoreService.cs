@@ -129,7 +129,7 @@ namespace Sign.SignatureProviders.CertificateStore
 
                 X509Certificate2Collection certCollection = LoadCertificates(_certificatePath, _certificatePassword);
 
-                if (_certificateFingerprint is null && certCollection.Count == 0)
+                if (certCollection.Count == 0)
                 {
                     throw new ArgumentException(
                         string.Format(Resources.NoCertificatesInFile, Path.GetFileName(_certificatePath)));
