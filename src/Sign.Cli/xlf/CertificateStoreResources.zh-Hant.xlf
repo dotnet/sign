@@ -9,7 +9,7 @@
       </trans-unit>
       <trans-unit id="CertificateFingerprintOptionDescription">
         <source>SHA fingerprint used to identify a certificate. Required unless --certificate-file is provided and contains a single certificate.</source>
-        <target state="new">SHA fingerprint used to identify a certificate. Required unless --certificate-file is provided and contains a single certificate.</target>
+        <target state="translated">用以識別憑證的 SHA 指紋。除非提供的 --certificate-file 包含單一憑證，否則必須提供此項。</target>
         <note>{Locked="SHA"} is a cryptographic algorithm. {Locked="--certificate-file"} is a command line option.</note>
       </trans-unit>
       <trans-unit id="CertificatePasswordOptionDescription">
@@ -39,7 +39,7 @@
       </trans-unit>
       <trans-unit id="MissingCertificateFingerprintError">
         <source>Certificate fingerprint missing. Use --certificate-fingerprint to specify a certificate fingerprint, or use --certificate-file to provide a certificate file.</source>
-        <target state="new">Certificate fingerprint missing. Use --certificate-fingerprint to specify a certificate fingerprint, or use --certificate-file to provide a certificate file.</target>
+        <target state="translated">找不到憑證指紋。請使用 --certificate-fingerprint 指定憑證指紋，或使用 --certificate-file 提供憑證檔案。</target>
         <note>{Locked="--certificate-fingerprint", "--certificate-file"} are command line options.</note>
       </trans-unit>
       <trans-unit id="MissingCspError">

@@ -49,7 +49,7 @@
       </trans-unit>
       <trans-unit id="MultipleCertificatesInFile">
         <source>The certificate file '{0}' contains multiple certificates. Use --certificate-fingerprint to specify which certificate to use.</source>
-        <target state="new">The certificate file '{0}' contains multiple certificates. Use --certificate-fingerprint to specify which certificate to use.</target>
+        <target state="translated">証明書ファイル '{0}' には複数の証明書が含まれています。--certificate-fingerprint を使用して、使用する証明書を指定してください。</target>
         <note>{NumberedPlaceholder="{0}"} is a file path.  {Locked="--certificate-fingerprint"} is a command line option and should not be localized.</note>
       </trans-unit>
       <trans-unit id="UnsupportedCertificateFileFormat">
