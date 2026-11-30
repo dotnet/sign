@@ -9,7 +9,7 @@
       </trans-unit>
       <trans-unit id="CertificateFingerprintOptionDescription">
         <source>SHA fingerprint used to identify a certificate. Required unless --certificate-file is provided and contains a single certificate.</source>
-        <target state="needs-review-translation">인증서를 식별하는 데 사용되는 SHA 지문입니다.</target>
+        <target state="translated">인증서를 식별하는 데 사용되는 SHA 지문입니다. --certificate-file을 제공하고 인증서가 하나만 포함된 경우가 아니면 필요합니다.</target>
         <note>{Locked="SHA"} is a cryptographic algorithm. {Locked="--certificate-file"} is a command line option.</note>
       </trans-unit>
       <trans-unit id="CertificatePasswordOptionDescription">
@@ -39,7 +39,7 @@
       </trans-unit>
       <trans-unit id="MissingCertificateFingerprintError">
         <source>Certificate fingerprint missing. Use --certificate-fingerprint to specify a certificate fingerprint, or use --certificate-file to provide a certificate file.</source>
-        <target state="new">Certificate fingerprint missing. Use --certificate-fingerprint to specify a certificate fingerprint, or use --certificate-file to provide a certificate file.</target>
+        <target state="translated">인증서 지문이 없습니다. --certificate-fingerprint를 사용해 인증서 지문을 지정하거나 --certificate-file을 사용해 인증서 파일을 제공하세요.</target>
         <note>{Locked="--certificate-fingerprint", "--certificate-file"} are command line options.</note>
       </trans-unit>
       <trans-unit id="MissingCspError">

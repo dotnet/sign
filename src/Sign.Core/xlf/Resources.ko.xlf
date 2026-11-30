@@ -54,7 +54,7 @@
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestReferenceMismatch">
         <source>Application manifest '{0}' reference '{1}' must resolve to the staged file '{2}', which must exist inside staging.</source>
-        <target state="new">Application manifest '{0}' reference '{1}' must resolve to the staged file '{2}', which must exist inside staging.</target>
+        <target state="translated">애플리케이션 매니페스트 '{0}'의 참조 '{1}'는 스테이징 영역 안에 있어야 하는 스테이징된 파일 '{2}'(으)로 확인되어야 합니다.</target>
         <note>{NumberedPlaceholder="{0}"} is an application manifest file path. {NumberedPlaceholder="{1}"} is a manifest target path. {NumberedPlaceholder="{2}"} is the required staged path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestRequiredFileNotFound">
@@ -64,22 +64,22 @@
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestResolveFailed">
         <source>Failed to resolve files referenced by application manifest '{0}'.</source>
-        <target state="new">Failed to resolve files referenced by application manifest '{0}'.</target>
+        <target state="translated">응용 프로그램 매니페스트 '{0}'에서 참조하는 파일을 확인하지 못했습니다.</target>
         <note>{NumberedPlaceholder="{0}"} is an application manifest file path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestUpdateFailed">
         <source>Failed to update file information in application manifest '{0}'.</source>
-        <target state="new">Failed to update file information in application manifest '{0}'.</target>
+        <target state="translated">응용 프로그램 매니페스트 '{0}'에서 파일 정보를 업데이트하지 못했습니다.</target>
         <note>{NumberedPlaceholder="{0}"} is an application manifest file path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestWrongType">
         <source>File '{0}' is not a ClickOnce application manifest.</source>
-        <target state="new">File '{0}' is not a ClickOnce application manifest.</target>
+        <target state="translated">'{0}' 파일이 ClickOnce 응용 프로그램 매니페스트가 아닙니다.</target>
         <note>{NumberedPlaceholder="{0}"} is an input manifest file path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceAssemblyIdentityReadFailed">
         <source>Failed to read the assembly identity of staged payload '{0}'.</source>
-        <target state="new">Failed to read the assembly identity of staged payload '{0}'.</target>
+        <target state="translated">스테이징된 페이로드 '{0}'의 어셈블리 ID를 읽지 못했습니다.</target>
         <note>{NumberedPlaceholder="{0}"} is a staged payload file path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceDeploymentManifestApplicationManifestNotFound">
