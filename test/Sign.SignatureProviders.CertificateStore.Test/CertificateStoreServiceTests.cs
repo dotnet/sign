@@ -251,6 +251,67 @@ namespace Sign.SignatureProviders.CertificateStore.Test
 
             Assert.Contains("--certificate-fingerprint", exception.Message);
         }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("0000000000000000000000000000000000000000000000000000000000000000")]
+        public async Task GetCertificateAsync_WhenPkcs7FileHasNoCertificates_ReportsEmptyFile(
+            string? fingerprint)
+        {
+            X509Certificate2Collection certificates = [];
+            byte[] rawData = certificates.Export(X509ContentType.Pkcs7)!;
+            using DirectoryService directoryService = new(new TestLogger<IDirectoryService>());
+            using TemporaryDirectory directory = new(directoryService);
+            string path = Path.Combine(directory.Directory.FullName, "empty.p7b");
+            File.WriteAllBytes(path, rawData);
+
+            CertificateStoreService service = new(
+                serviceProvider,
+                fingerprint,
+                CertificateFingerprintAlgorithm,
+                cryptoServiceProvider: null,
+                privateKeyContainer: null,
+                certificatePath: path,
+                certificatePassword: null,
+                isPrivateMachineKeyContainer: false,
+                isInteractive: false);
+
+            ArgumentException exception = await Assert.ThrowsAsync<ArgumentException>(
+                () => service.GetCertificateAsync(CancellationToken.None));
+
+            Assert.Equal(string.Format(Resources.NoCertificatesInFile, "empty.p7b"), exception.Message);
+        }
+
+        [Fact]
+        public async Task GetCertificateAsync_WhenFingerprintDoesNotMatchCertificate_ReportsNoMatch()
+        {
+            using X509Certificate2 certificate = SelfIssuedCertificateCreator.CreateCertificate();
+            string actualFingerprint = certificate.GetCertHashString(CertificateFingerprintAlgorithm);
+            string fingerprint = (actualFingerprint[0] == '0' ? '1' : '0') + actualFingerprint[1..];
+            using DirectoryService directoryService = new(new TestLogger<IDirectoryService>());
+            using TemporaryDirectory directory = new(directoryService);
+            string path = Path.Combine(directory.Directory.FullName, "certificate.cer");
+            File.WriteAllBytes(path, certificate.Export(X509ContentType.Cert));
+
+            CertificateStoreService service = new(
+                serviceProvider,
+                fingerprint,
+                CertificateFingerprintAlgorithm,
+                cryptoServiceProvider: null,
+                privateKeyContainer: null,
+                certificatePath: path,
+                certificatePassword: null,
+                isPrivateMachineKeyContainer: false,
+                isInteractive: false);
+
+            ArgumentException exception = await Assert.ThrowsAsync<ArgumentException>(
+                () => service.GetCertificateAsync(CancellationToken.None));
+
+            Assert.Equal(
+                string.Format(Resources.CertificateNotFoundInFile, fingerprint, "certificate.cer"),
+                exception.Message);
+        }
+
         private static byte[] CreatePkcs7WithEmbeddedPem(X509Certificate2 certificate, X509Certificate2 embeddedCertificate)
         {
             X509Certificate2Collection embeddedCertificates = new(embeddedCertificate);
