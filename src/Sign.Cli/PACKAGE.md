@@ -4,10 +4,18 @@ Sign CLI is a .NET tool that provides digital signing for .NET assemblies, packa
 
 The tool signs files inside-out, starting with the most nested files and then the outer files, ensuring everything is signed in the correct order.
 
+## Security assumptions
+
+Sign CLI assumes that all inputs and outputs, including files within containers, are trusted and under your control. The CLI, its inputs and outputs, and their directories must not be modifiable by untrusted parties.
+
+Sign CLI is not designed to process untrusted inputs.
+
+See [Security assumptions](https://github.com/dotnet/sign/blob/main/docs/security-assumptions.md) for user responsibilities and platform and service dependencies.
+
 ## Prerequisites
 
 - An up-to-date x64 or ARM64 version of Windows currently in [mainstream support](https://learn.microsoft.com/lifecycle/products/)
-- [.NET 8 SDK or later](https://dotnet.microsoft.com/download)
+- A supported, patched [.NET SDK](https://dotnet.microsoft.com/download) (.NET 10 or later)
 - On x64: [Microsoft Visual C++ 14 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe)
 - For ClickOnce and VSTO signing: a recent [.NET Framework](https://dotnet.microsoft.com/download/dotnet-framework), with version 4.8.1 or later required on ARM64
 
