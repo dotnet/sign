@@ -65,10 +65,6 @@ namespace Sign.SignatureProviders.CertificateStore.Test
         [InlineData(X509ContentType.Pkcs7, null, "base64-utf16-bom")]
         [InlineData(X509ContentType.Pkcs7, null, "binary-with-embedded-pem")]
         [InlineData(X509ContentType.Pkcs7, null, "pem-with-binary-prefix")]
-#if !NET9_0_OR_GREATER
-        [InlineData(X509ContentType.SerializedCert, null, "binary")]
-        [InlineData(X509ContentType.SerializedStore, null, "binary")]
-#endif
         public async Task GetCertificateAsync_WhenCertificateFileProvided_ReturnsMatchingCertificate(
             X509ContentType contentType,
             string? password,
@@ -77,7 +73,7 @@ namespace Sign.SignatureProviders.CertificateStore.Test
             using X509Certificate2 certificate = SelfIssuedCertificateCreator.CreateCertificate();
             using X509Certificate2 otherCertificate = SelfIssuedCertificateCreator.CreateCertificate();
             X509Certificate2Collection certificates = [otherCertificate, certificate];
-            byte[] rawData = contentType is X509ContentType.Cert or X509ContentType.SerializedCert
+            byte[] rawData = contentType == X509ContentType.Cert
                 ? certificate.Export(contentType)
                 : certificates.Export(contentType, password)!;
             rawData = encoding switch
@@ -120,7 +116,6 @@ namespace Sign.SignatureProviders.CertificateStore.Test
             }
         }
 
-#if NET9_0_OR_GREATER
         [Theory]
         [InlineData(X509ContentType.SerializedCert)]
         [InlineData(X509ContentType.SerializedStore)]
@@ -161,7 +156,6 @@ namespace Sign.SignatureProviders.CertificateStore.Test
 
             Assert.Contains(contentType.ToString(), exception.Message);
         }
-#endif
         [Fact]
         public async Task GetCertificateAsync_WhenFingerprintIsOmittedAndCerFileProvided_ReturnsCertificate()
         {
