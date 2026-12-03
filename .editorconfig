@@ -12,7 +12,7 @@ indent_size = 2
 [*.cs]
 
 # IDE0063: Use simple 'using' statement
-csharp_prefer_simple_using_statement = false
+csharp_prefer_simple_using_statement = true
 
 # CA2254: Template should be a static expression
 # See https://github.com/dotnet/roslyn-analyzers/issues/5626
