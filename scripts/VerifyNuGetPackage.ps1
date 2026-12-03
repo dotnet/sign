@@ -4,14 +4,14 @@
     [string] $PackageDirectoryPath,
 
     [Parameter(Mandatory = $True)]
-    [string] $TargetFrameworks
+    [string] $TargetFramework
 )
 
 Add-Type -AssemblyName 'System.IO.Compression'
 
 [int] $ErrorExitCode = 1
 
-Function VerifyPackage([System.IO.FileInfo] $packageFile, [string[]] $expectedEntryFullNames)
+Function VerifyPackage([System.IO.FileInfo] $packageFile, [string[]] $expectedEntryFullNames, [string] $expectedTargetFramework)
 {
     [System.IO.FileStream] $stream = $packageFile.OpenRead()
 
@@ -21,6 +21,14 @@ Function VerifyPackage([System.IO.FileInfo] $packageFile, [string[]] $expectedEn
 
         Try
         {
+            ForEach ($entry in $zipArchive.Entries)
+            {
+                If ($entry.FullName -match '^tools/([^/]+)/' -and $Matches[1] -ne $expectedTargetFramework)
+                {
+                    Throw "The NuGet package contains an unexpected target framework: $($Matches[1])"
+                }
+            }
+
             ForEach ($expectedEntryFullName in $expectedEntryFullNames)
             {
                 [System.IO.Compression.ZipArchiveEntry] $actualEntry = $zipArchive.GetEntry($expectedEntryFullName)
@@ -103,17 +111,14 @@ If ($packageFilePaths.Count -ne 1)
     'tools/SDK/arm64/wintrust.dll',
     'tools/SDK/arm64/wintrust.dll.ini'
 
-[string[]] $expectedEntryFullNames = ForEach ($targetFramework in $TargetFrameworks.Split(';'))
+[string[]] $expectedEntryFullNames = ForEach ($relativePath in $expectedRelativePaths)
 {
-    ForEach ($relativePath in $expectedRelativePaths)
-    {
-        "tools/$targetFramework/any/$relativePath"
-    }
+    "tools/$TargetFramework/any/$relativePath"
 }
 
 Try
 {
-    VerifyPackage -packageFile $destinationFile -expectedEntryFullNames $expectedEntryFullNames
+    VerifyPackage -packageFile $destinationFile -expectedEntryFullNames $expectedEntryFullNames -expectedTargetFramework $TargetFramework
 }
 Catch
 {

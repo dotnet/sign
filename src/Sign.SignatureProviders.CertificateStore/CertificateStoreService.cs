@@ -181,7 +181,6 @@ namespace Sign.SignatureProviders.CertificateStore
 
         private static X509Certificate2Collection LoadCertificates(string path, string? password)
         {
-#if NET9_0_OR_GREATER
             X509ContentType contentType = X509Certificate2.GetCertContentType(path);
             switch (contentType)
             {
@@ -213,11 +212,6 @@ namespace Sign.SignatureProviders.CertificateStore
                 default:
                     throw new NotSupportedException(string.Format(Resources.UnsupportedCertificateFileFormat, contentType));
             }
-#else
-            X509Certificate2Collection certificates = new();
-            certificates.Import(path, password, X509KeyStorageFlags.EphemeralKeySet);
-            return certificates;
-#endif
         }
 
         private static bool TryDecodePkcs7Text(ReadOnlySpan<char> text, Span<byte> destination, out int bytesWritten)

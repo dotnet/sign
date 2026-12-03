@@ -21,19 +21,17 @@ See [Security assumptions](https://github.com/dotnet/sign/blob/main/docs/securit
 
 Dynamics Business Central `.app` signing requires Windows x64 because its native signing plugin, `NavSip.dll`, is not available for ARM64.
 
-Sign CLI targets .NET 8 and .NET 10 and supports .NET 9 through runtime roll-forward.
-**Support for .NET 8 and .NET 9 will be removed shortly after [their end of support on November 10, 2026](https://dotnet.microsoft.com/platform/support/policy/dotnet-core).**
-Use the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) to prepare for this change.
+Sign CLI targets .NET 10 and can roll forward to a newer runtime. .NET 8 and .NET 9 are no longer supported.
 
 ## Certificate file compatibility
 
-For `certificate-store --certificate-file`, the .NET 10 build supports X.509 certificates, PKCS#12 (PFX), and PKCS#7 files.
+For `certificate-store --certificate-file`, Sign CLI supports X.509 certificates, PKCS#12 (PFX), and PKCS#7 files.
 Windows serialized certificates/stores and Authenticode files are no longer supported as certificate-file inputs; re-export their certificates in one of the supported formats.
 
-The .NET 10 build of Sign CLI does not support RC4-encrypted PFX files supplied through `certificate-store --certificate-file`.
-Re-export the existing certificate and private key to an AES-encrypted PFX before using this build; no new certificate or signing key is required.
+Sign CLI does not support RC4-encrypted PFX files supplied through `certificate-store --certificate-file`.
+Re-export the existing certificate and private key to an AES-encrypted PFX; no new certificate or signing key is required.
 
-The .NET 10 build also rejects raw base64-encoded PKCS#7 files with trailing NUL (`\0`) characters, which the .NET 8 build accepts.
+Sign CLI also rejects raw base64-encoded PKCS#7 files with trailing NUL (`\0`) characters, which earlier .NET 8 builds accepted.
 Remove the trailing NUL from existing files. Exporters using [`CryptBinaryToString`](https://learn.microsoft.com/windows/win32/api/wincrypt/nf-wincrypt-cryptbinarytostringw) should write only the returned character count, which excludes the terminator, rather than the entire allocated buffer.
 
 ## Usage

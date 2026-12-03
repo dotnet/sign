@@ -47,7 +47,7 @@ if ($ValidationMode -eq 'Product')
 
     [xml] $nuspec = Get-Content -LiteralPath (Join-Path $expandedPackage 'sign.nuspec') -Raw
     $version = $nuspec.package.metadata.version
-    $mageDirectory = Join-Path $expandedPackage 'tools\net8.0\any\tools\SDK\x86'
+    $mageDirectory = Join-Path $expandedPackage 'tools\net10.0\any\tools\SDK\x86'
     if (!(Test-Path -LiteralPath (Join-Path $mageDirectory 'mage.exe') -PathType Leaf))
     {
         throw 'The x64-built tool package does not contain mage.exe.'

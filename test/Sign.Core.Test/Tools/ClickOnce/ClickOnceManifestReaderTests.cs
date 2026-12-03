@@ -482,6 +482,34 @@ namespace Sign.Core.Test
         }
 
         [Fact]
+        public void WriteManifest_WhenInputStreamIsPreserved_LeavesStreamOpenAcrossWrites()
+        {
+            using FileStream stream = File.OpenRead(GetVstoManifestPath());
+            ApplicationManifest manifest = Assert.IsType<ApplicationManifest>(
+                ManifestReader.ReadManifest(stream, preserveStream: true));
+            using Stream inputStream = Assert.IsAssignableFrom<Stream>(manifest.InputStream);
+            using MemoryStream firstOutput = new();
+            using MemoryStream secondOutput = new();
+
+            ManifestWriter.WriteManifest(manifest, firstOutput);
+
+            Assert.True(inputStream.CanRead);
+            Assert.True(inputStream.CanSeek);
+            inputStream.Position = 0;
+            Assert.NotEqual(-1, inputStream.ReadByte());
+            inputStream.Position = 0;
+
+            ManifestWriter.WriteManifest(manifest, secondOutput);
+
+            Assert.True(inputStream.CanRead);
+            Assert.True(inputStream.CanSeek);
+            inputStream.Position = 0;
+            Assert.NotEqual(-1, inputStream.ReadByte());
+            Assert.NotEmpty(firstOutput.ToArray());
+            Assert.Equal(firstOutput.ToArray(), secondOutput.ToArray());
+        }
+
+        [Fact]
         public void ManifestUtilities_WhenModeledValuesAreCleared_DoesNotRestoreThemFromBase()
         {
             using FileStream stream = File.OpenRead(GetVstoManifestPath());

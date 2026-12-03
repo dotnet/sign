@@ -60,7 +60,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v3
       with:
-        dotnet-version: '9.x'
+        dotnet-version: '10.x'
 
     # Install the code signing tool    
     - name: Install Sign CLI tool
