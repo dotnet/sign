@@ -60,7 +60,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v3
       with:
-        dotnet-version: '9.x'
+        dotnet-version: '10.x'
 
     # Install the code signing tool    
     - name: Install Sign CLI tool
@@ -74,7 +74,7 @@ jobs:
         client-id: ${{ secrets.AZURE_CLIENT_ID }} # This does not need to be a secret and is just a placeholder
         tenant-id: ${{ secrets.AZURE_TENANT_ID }} # This does not need to be a secret and is just a placeholder
 
-    # Run the signing command
+    # Run the signing command. The Key Vault URL and certificate name do not need to be secrets.
     - name: Sign artifacts
       shell: pwsh
       run: >
@@ -86,8 +86,8 @@ jobs:
         --description "One Sign CLI demo"
         --description-url "https://github.com/dotnet/sign"
         --azure-credential-type "azure-cli"
-        --azure-key-vault-url "${{ secrets.KEY_VAULT_URL }}" # This does not need to be a secret and is just a placeholder
-        --azure-key-vault-certificate "${{ secrets.KEY_VAULT_CERTIFICATE_ID }}" # This does not need to be a secret and is just a placeholder
+        --azure-key-vault-url "${{ secrets.KEY_VAULT_URL }}"
+        --azure-key-vault-certificate "${{ secrets.KEY_VAULT_CERTIFICATE_ID }}"
     
     # Publish the signed packages
     - name: Upload build artifacts
