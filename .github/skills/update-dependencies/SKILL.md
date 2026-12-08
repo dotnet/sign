@@ -64,9 +64,10 @@ For each package:
 
 1. Query authoritative NuGet V3 metadata for all available versions. Respect `NuGet.Config` and use NuGet.org metadata only for packages mirrored by the configured feeds.
 2. Exclude unlisted and prerelease versions.
-3. Consider versions from newest to oldest using NuGet version ordering.
-4. Select the first version whose package assets and dependency groups are compatible with every target framework and runtime that consumes it, especially `net10.0` and Windows x64 and ARM64.
-5. Pin the exact version in `Directory.Packages.props`; do not use ranges or floating versions.
+3. A package ships with .NET when its nuspec repository URL is `https://github.com/dotnet/dotnet` or `https://github.com/dotnet/runtime` and it has stable three-part versions in the target framework's `<major>.0.<patch>` line (`10.0.*` for `net10.0`). For such packages, consider only versions in that line, even when a newer major release such as `11.0.*` exists. Newer majors bypass .NET 10 runtime servicing and can conflict with framework references such as Windows Desktop. Packages from other repositories that coincidentally use a matching version line, such as `coverlet.collector`, follow the normal rules.
+4. Consider versions from newest to oldest using NuGet version ordering.
+5. Select the first version whose package assets and dependency groups are compatible with every target framework and runtime that consumes it, especially `net10.0` and Windows x64 and ARM64.
+6. Pin the exact version in `Directory.Packages.props`; do not use ranges or floating versions.
 
 Do not assume that the numerically newest stable package supports `net10.0`. NuGet restore is the authoritative compatibility check. If a candidate causes `NU1202`, `NU1603`, `NU1605`, `NU1701`, an unavailable-package error, or an incompatible transitive graph, choose the next newest stable compatible version instead of suppressing the diagnostic.
 
@@ -135,14 +136,14 @@ Do not offer to create an issue or pull request unless the restore, complete Rel
 
 ## 5. Offer to create an issue and pull request
 
-After all validation succeeds, report the selected SDK, runtime, and package versions, and identify any package that could not use its absolute latest stable release because of `net10.0` compatibility. Report the `Microsoft.Build.Tasks.Core` decision and its supporting evidence. Then ask whether the user wants you to create both a GitHub issue and pull request.
+After all validation succeeds, report the selected SDK, runtime, and package versions, and identify any package that could not use its absolute latest stable release because of `net10.0` compatibility or the .NET release-line rule. Report the `Microsoft.Build.Tasks.Core` decision and its supporting evidence. Then ask whether the user wants you to create both a GitHub issue and pull request.
 
 Do not create either item without confirmation. If confirmed:
 
 1. Create a concise issue that explains:
    - The dependency update scope.
    - The stable SDK and runtime versions selected.
-   - That central packages will use the latest stable `net10.0`-compatible releases.
+   - That central packages will use the latest stable `net10.0`-compatible releases, with packages that ship with .NET on the latest .NET 10 patch.
    - Whether `Microsoft.Build.Tasks.Core` remains pinned or is being upgraded with the verified fix.
    - Acceptance criteria limited to successful restore, Release rebuild, and all tests.
 2. Commit only the intended dependency files and, if the exception is removed, the updated skill, with a short imperative commit subject.

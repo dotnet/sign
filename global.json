@@ -1,19 +1,19 @@
 {
   "tools": {
     "_comment": "The SDK must support the target framework in Directory.Build.props. The runtime entries provision it for build and test.",
-    "dotnet": "10.0.404",
+    "dotnet": "10.0.405",
     "runtimes": {
       "dotnet/x64": [
-        "10.0.14"
+        "10.0.16"
       ],
       "windowsdesktop/x64": [
-        "10.0.14"
+        "10.0.16"
       ]
     },
     "xcopy-msbuild": "18.0.0"
   },
   "sdk": {
-    "version": "10.0.404",
+    "version": "10.0.405",
     "rollForward": "latestFeature"
   },
   "msbuild-sdks": {
