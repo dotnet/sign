@@ -1,6 +1,6 @@
 # MSIX bundle signing examples
 
-The following PowerShell examples use Sign CLI `0.9.1-beta.26475.3` on Windows, installed in the current directory as described in the [installation instructions](../README.md#install). Replace the placeholder values with your own configuration and sign in with Azure CLI (`az login`) using an identity that has access to your signing service.
+On Windows, follow the [installation instructions](../README.md#install) to install Sign CLI in the current directory. In PowerShell, sign in with Azure CLI (`az login`) using an identity that has access to your signing service. Replace the placeholders in the examples below with your own values.
 
 ## Sign an MSIX bundle with Azure Key Vault
 
