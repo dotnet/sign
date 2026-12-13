@@ -42,6 +42,11 @@
         <target state="translated">Il manifesto dell'applicazione '{0}' contiene un riferimento a file obbligatorio senza un percorso di destinazione.</target>
         <note>{NumberedPlaceholder="{0}"} is an application manifest file path.</note>
       </trans-unit>
+      <trans-unit id="ClickOnceApplicationManifestNotFound">
+        <source>Multiple application manifests were found and none matches deployment manifest '{0}'. No application manifest will be signed for it.</source>
+        <target state="new">Multiple application manifests were found and none matches deployment manifest '{0}'. No application manifest will be signed for it.</target>
+        <note>{NumberedPlaceholder="{0}"} is a deployment manifest file path.</note>
+      </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestPayloadProbeFailed">
         <source>Failed to access source candidate '{2}' for target path '{1}' in application manifest '{0}'.</source>
         <target state="translated">Non è stato possibile accedere al candidato di origine '{2}' per il percorso di destinazione '{1}' nel manifesto dell'applicazione '{0}'.</target>

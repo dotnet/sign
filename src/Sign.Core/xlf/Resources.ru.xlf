@@ -42,6 +42,11 @@
         <target state="translated">Манифест приложения '{0}' содержит обязательную ссылку на файл без целевого пути.</target>
         <note>{NumberedPlaceholder="{0}"} is an application manifest file path.</note>
       </trans-unit>
+      <trans-unit id="ClickOnceApplicationManifestNotFound">
+        <source>Multiple application manifests were found and none matches deployment manifest '{0}'. No application manifest will be signed for it.</source>
+        <target state="new">Multiple application manifests were found and none matches deployment manifest '{0}'. No application manifest will be signed for it.</target>
+        <note>{NumberedPlaceholder="{0}"} is a deployment manifest file path.</note>
+      </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestPayloadProbeFailed">
         <source>Failed to access source candidate '{2}' for target path '{1}' in application manifest '{0}'.</source>
         <target state="translated">Не удалось получить доступ к исходному '{2}' кандидата для '{1}' целевого пути в манифесте приложения '{0}'.</target>

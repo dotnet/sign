@@ -206,39 +206,6 @@ namespace Sign.Core
 
                     // at this point contentFiles has all deploy files renamed
 
-                    // Inner files are now signed
-                    // now look for the manifest file and sign that if we have one
-
-                    SigningFile? manifestFile = filteredFiles
-                        .SingleOrDefault(
-                            f => ".manifest".Equals(
-                                f.File.Extension,
-                                StringComparison.OrdinalIgnoreCase));
-
-                    string fileArgs =
-                        $@"-update ""{manifestFile?.File}"" {args}";
-
-                    if (manifestFile is not null)
-                    {
-                        await SignDiscoveredFileAsync(
-                            manifestFile,
-                            coordinator,
-                            includeSiblings: false,
-                            async () =>
-                            {
-                                if (!await SignAsync(
-                                    fileArgs,
-                                    manifestFile.File,
-                                    rsaPrivateKey,
-                                    certificate,
-                                    options))
-                                {
-                                    throw CreateSigningException(
-                                        manifestFile.File);
-                                }
-                            });
-                    }
-
                     string publisherParam = string.Empty;
 
                     if (string.IsNullOrEmpty(options.PublisherName))
@@ -274,13 +241,46 @@ namespace Sign.Core
                     List<(SigningOperationResult Result, FileInfo Destination)>
                         completedDiscoveredResults = new();
 
+                    HashSet<SigningSourceIdentity> signedManifestIdentities =
+                        new();
+
                     try
                     {
                         foreach (
                             SigningFile deploymentManifestFile
                             in deploymentManifestFiles)
                         {
-                            fileArgs =
+                            SigningFile? manifestFile = GetApplicationManifest(
+                                deploymentManifestFile,
+                                filteredFiles);
+
+                            if (manifestFile is not null &&
+                                signedManifestIdentities.Add(
+                                    manifestFile.SourceIdentity))
+                            {
+                                string manifestArgs =
+                                    $@"-update ""{manifestFile.File}"" {args}";
+
+                                await SignDiscoveredFileAsync(
+                                    manifestFile,
+                                    coordinator,
+                                    includeSiblings: false,
+                                    async () =>
+                                    {
+                                        if (!await SignAsync(
+                                            manifestArgs,
+                                            manifestFile.File,
+                                            rsaPrivateKey,
+                                            certificate,
+                                            options))
+                                        {
+                                            throw CreateSigningException(
+                                                manifestFile.File);
+                                        }
+                                    });
+                            }
+
+                            string fileArgs =
                                 $@"-update ""{deploymentManifestFile.File.FullName}"" {args} {publisherParam}";
                             if (manifestFile is not null)
                             {
@@ -436,6 +436,40 @@ namespace Sign.Core
                 contentFiles.Add(
                     deployFileToSign.WithFile(contentFile));
             }
+        }
+
+        private SigningFile? GetApplicationManifest(
+            SigningFile deploymentManifestFile,
+            IEnumerable<SigningFile> files)
+        {
+            List<SigningFile> applicationManifests = files
+                .Where(
+                    f => ".manifest".Equals(
+                        f.File.Extension,
+                        StringComparison.OrdinalIgnoreCase))
+                .ToList();
+
+            if (applicationManifests.Count <= 1)
+            {
+                return applicationManifests.SingleOrDefault();
+            }
+
+            string applicationName = Path.GetFileNameWithoutExtension(
+                deploymentManifestFile.File.Name);
+            SigningFile? applicationManifest = applicationManifests
+                .FirstOrDefault(
+                    f => f.File.Name.StartsWith(
+                        $"{applicationName}.",
+                        StringComparison.OrdinalIgnoreCase));
+
+            if (applicationManifest is null)
+            {
+                Logger.LogWarning(
+                    Resources.ClickOnceApplicationManifestNotFound,
+                    deploymentManifestFile.File.FullName);
+            }
+
+            return applicationManifest;
         }
 
         private static SigningException CreateSigningException(
