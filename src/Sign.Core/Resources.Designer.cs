@@ -115,6 +115,15 @@ namespace Sign.Core {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Multiple application manifests were found and none matches deployment manifest &apos;{0}&apos;. No application manifest will be signed for it..
+        /// </summary>
+        internal static string ClickOnceApplicationManifestNotFound {
+            get {
+                return ResourceManager.GetString("ClickOnceApplicationManifestNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Failed to access source candidate &apos;{2}&apos; for target path &apos;{1}&apos; in application manifest &apos;{0}&apos;..
         /// </summary>
         internal static string ClickOnceApplicationManifestPayloadProbeFailed {
