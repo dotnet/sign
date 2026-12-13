@@ -67,7 +67,8 @@ This avoids the install step in hosted build environments:
 ```yaml
 - pwsh: |
     dnx sign --prerelease -- code artifact-signing `
-      "$(Pipeline.Workspace)/**/*.nupkg" `
+      --base-directory "$(Pipeline.Workspace)" `
+      "**/*.nupkg" `
       --artifact-signing-endpoint "https://<region>.codesigning.azure.net" `
       --artifact-signing-account "<account>" `
       --artifact-signing-certificate-profile "<profile>" `
