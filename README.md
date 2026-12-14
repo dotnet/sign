@@ -52,6 +52,16 @@ Given an initial file path or glob pattern, this tool recursively searches direc
 
 While the current version is limited to RSA and Azure Key Vault, it is desirable to support ECDSA and other cloud providers in the future.
 
+## AWS Key Management Service (KMS)
+
+`sign code aws-kms` signs with an asymmetric RSA key (`SIGN_VERIFY`) stored in AWS KMS. As with other providers, only the digest is sent to AWS KMS, which signs it with RSASSA-PKCS1-v1_5 (SHA-256, SHA-384 or SHA-512). KMS does not store certificates, so you supply the code signing certificate (PEM or DER) whose public key matches the KMS key.
+
+```
+sign code aws-kms --aws-kms-key <key-id-or-arn> --aws-kms-region us-east-1 --aws-kms-certificate signing-cert.pem MyApp.exe
+```
+
+The signing identity needs the `kms:Sign` permission on the key. Credentials are resolved in this order: `--aws-access-key-id` and `--aws-secret-access-key` (with an optional `--aws-session-token`), then `--aws-profile`, then the [AWS SDK default credential chain](https://docs.aws.amazon.com/sdkref/latest/guide/standardized-credentials.html) (environment variables, shared config, IAM roles and so on). Prefer the default chain or a profile to passing secrets on the command line.
+
 ## Supported File Types
 
 - `.msi`, `.msp`, `.msm`, `.cab`, `.dll`, `.exe`, `.appx`, `.appxbundle`, `.msix`, `.msixbundle`, `.sys`, `.vxd`, `.ps1`, `.psm1`, and any portable executable (PE) file (via [AzureSignTool](https://github.com/vcsjones/AzureSignTool))
