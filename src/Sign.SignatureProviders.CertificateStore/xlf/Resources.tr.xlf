@@ -54,7 +54,7 @@
       </trans-unit>
       <trans-unit id="NoCertificatesInFile">
         <source>The certificate file '{0}' contains no certificates.</source>
-        <target state="new">The certificate file '{0}' contains no certificates.</target>
+        <target state="translated">Sertifika dosyası '{0}' hiçbir sertifika içermiyor.</target>
         <note>{NumberedPlaceholder="{0}"} is a file name.</note>
       </trans-unit>
       <trans-unit id="UnsupportedCertificateFileFormat">
