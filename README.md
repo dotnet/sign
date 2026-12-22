@@ -62,19 +62,32 @@ dotnet tool execute sign --prerelease -- code -?
 
 Pass `--` between the tool name and the tool's own arguments. Without it, `dnx` handles options such as `--help` itself instead of forwarding them to Sign CLI.
 
+`dnx` resolves `sign` from the NuGet feeds configured for the current directory. If those feeds use package source mapping that does not include `sign`, the command fails before Sign CLI runs; allow `sign` in a mapped feed or override the source:
+
+```pwsh
+dnx sign --source https://api.nuget.org/v3/index.json --prerelease -- code -?
+```
+
 This avoids the install step in hosted build environments:
 
 ```yaml
-- pwsh: |
-    dnx sign --prerelease -- code artifact-signing `
-      --base-directory "$(Pipeline.Workspace)" `
-      "**/*.nupkg" `
-      --artifact-signing-endpoint "https://<region>.codesigning.azure.net" `
-      --artifact-signing-account "<account>" `
-      --artifact-signing-certificate-profile "<profile>" `
-      --azure-credential-type azure-cli
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: <service-connection>
+    scriptType: pscore
+    scriptLocation: inlineScript
+    inlineScript: |
+      dnx sign --prerelease -- code artifact-signing `
+        --base-directory "$(Pipeline.Workspace)" `
+        "**/*.nupkg" `
+        --artifact-signing-endpoint "https://<region>.codesigning.azure.net" `
+        --artifact-signing-account "<account>" `
+        --artifact-signing-certificate-profile "<profile>" `
+        --azure-credential-type azure-cli
   displayName: Sign packages
 ```
+
+`--azure-credential-type azure-cli` uses the Azure CLI session that `AzureCLI@2` signs in with, so the service connection must be authorized to sign with the certificate profile.
 
 ## Signing examples
 
