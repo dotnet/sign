@@ -42,6 +42,11 @@
         <target state="translated">애플리케이션 매니페스트 '{0}'에 대상 경로가 없는 필수 파일 참조가 포함되어 있습니다.</target>
         <note>{NumberedPlaceholder="{0}"} is an application manifest file path.</note>
       </trans-unit>
+      <trans-unit id="ClickOnceApplicationManifestNotFound">
+        <source>Multiple application manifests were found and none matches deployment manifest '{0}'. No application manifest will be signed for it.</source>
+        <target state="new">Multiple application manifests were found and none matches deployment manifest '{0}'. No application manifest will be signed for it.</target>
+        <note>{NumberedPlaceholder="{0}"} is a deployment manifest file path.</note>
+      </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestPayloadProbeFailed">
         <source>Failed to access source candidate '{2}' for target path '{1}' in application manifest '{0}'.</source>
         <target state="translated">애플리케이션 매니페스트 '{0}'에서 대상 경로 '{1}'에 해당하는 원본 후보 '{2}'에 액세스하지 못했습니다.</target>

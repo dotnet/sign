@@ -135,6 +135,10 @@
     <value>Signing Mage job with {count} files.</value>
     <comment>{Locked="Mage"} is another signing tool.  {Placeholder="{count}"} is the number of files to be signed.</comment>
   </data>
+  <data name="ClickOnceApplicationManifestNotFound" xml:space="preserve">
+    <value>Multiple application manifests were found and none matches deployment manifest '{0}'. No application manifest will be signed for it.</value>
+    <comment>{NumberedPlaceholder="{0}"} is a deployment manifest file path.</comment>
+  </data>
   <data name="ClickOnceApplicationManifestInvalidTargetPath" xml:space="preserve">
     <value>Application manifest '{0}' contains invalid target path '{1}'.</value>
     <comment>{NumberedPlaceholder="{0}"} is an application manifest file path. {NumberedPlaceholder="{1}"} is an invalid target path.</comment>
