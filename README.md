@@ -46,6 +46,49 @@ dotnet tool install --tool-path . --prerelease sign
 
 To run Sign CLI, execute `sign` from the same directory.
 
+### Run without installing
+
+If you have the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later, you can also run Sign CLI for a single command without installing it. `dnx` is shorthand for `dotnet tool execute`:
+
+```pwsh
+dnx sign --prerelease -- code -?
+```
+
+```pwsh
+dotnet tool execute sign --prerelease -- code -?
+```
+
+`--prerelease` makes `dnx` consider prerelease versions of Sign CLI, which is required while the tool is in preview.
+
+Pass `--` between the tool name and the tool's own arguments. Without it, `dnx` handles options such as `--help` itself instead of forwarding them to Sign CLI.
+
+`dnx` resolves `sign` from the NuGet feeds configured for the current directory. If those feeds use package source mapping that does not include `sign`, the command fails before Sign CLI runs; allow `sign` in a mapped feed or override the source:
+
+```pwsh
+dnx sign --source https://api.nuget.org/v3/index.json --prerelease -- code -?
+```
+
+This avoids the install step in hosted build environments:
+
+```yaml
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: <service-connection>
+    scriptType: pscore
+    scriptLocation: inlineScript
+    inlineScript: |
+      dnx sign --prerelease -- code artifact-signing `
+        --base-directory "$(Pipeline.Workspace)" `
+        "**/*.nupkg" `
+        --artifact-signing-endpoint "https://<region>.codesigning.azure.net" `
+        --artifact-signing-account "<account>" `
+        --artifact-signing-certificate-profile "<profile>" `
+        --azure-credential-type azure-cli
+  displayName: Sign packages
+```
+
+`--azure-credential-type azure-cli` uses the Azure CLI session that `AzureCLI@2` signs in with, so the service connection must be authorized to sign with the certificate profile.
+
 ## Signing examples
 
 See [MSIX bundle signing examples](docs/msix-signing-examples.md) for PowerShell commands using Azure Key Vault or Artifact Signing, file selection, and command-specific help.
