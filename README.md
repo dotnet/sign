@@ -54,9 +54,9 @@ See [MSIX bundle signing examples](docs/msix-signing-examples.md) for PowerShell
 
 ## Design
 
-Given an initial file path or glob pattern, this tool recursively searches directories and containers to find signable files and containers.  For each signable artifact, the tool uses an implementation of [`System.Security.Cryptography.RSA`](https://learn.microsoft.com/dotnet/api/system.security.cryptography.rsa?view=net-10.0) that delegates the signing operation to Azure Key Vault.  The tool computes a digest (or hash) of the to-be-signed content and submits the digest --- not the original content --- to Azure Key Vault for digest signing.  The returned raw signature value is then incorporated in whatever signature format is appropriate for the file type.  Signable content is not sent to Azure Key Vault.
+Sign CLI selects files from paths or glob patterns. Sign CLI processes supported container contents before signing the outer file, if that format supports signing. ClickOnce version 2 follows manifest references rather than scanning the deployment directory tree; see the [ClickOnce signing guide](docs/clickonce-signing.md).
 
-While the current version is limited to RSA and Azure Key Vault, it is desirable to support ECDSA and other cloud providers in the future.
+Sign CLI supports RSA signing through Azure Key Vault, Artifact Signing, and the local certificate store. When using Azure Key Vault, Sign CLI sends a digest of the content, not the original content, to Key Vault. It incorporates the returned signature into the format required by the file type.
 
 ## Supported File Types
 
@@ -67,7 +67,7 @@ While the current version is limited to RSA and Azure Key Vault, it is desirable
 
 ## ClickOnce
 
-Omitting `--clickonce-signing-version` selects **version 1**, the legacy algorithm with recursive directory discovery and Mage-based metadata orchestration. Explicit `--clickonce-signing-version 1` keeps that behavior. Neither choice emits a migration or deprecation warning during the initial rollout. Specify the option at most once; repeated occurrences are invalid even when the values match.
+Omitting `--clickonce-signing-version` selects **version 1**, the legacy algorithm with recursive directory discovery and Mage-based metadata orchestration. Explicit `--clickonce-signing-version 1` selects the same behavior. Specify the option at most once; repeated occurrences are invalid even when the values match.
 
 **Version 2 is opt-in** with `--clickonce-signing-version 2`. It follows the deployment manifest's referenced application version, signs selected supported payloads, refreshes and signs the application manifest, then refreshes and signs the deployment manifest. It uses manifest APIs rather than the legacy Mage orchestration; other signing formats are unchanged. Independently glob-matched files in other versions still follow their normal signing path unless excluded.
 
@@ -75,7 +75,7 @@ For full signing, keep the complete referenced publish layout available and pass
 
 The legacy deployment-only re-signing workflow, where referenced files are absent, remains available in version 1. Version 2 fails by default if the referenced application manifest is missing; use its sign-as-is option only when existing metadata is intentionally retained. Callers must maintain consistent payload/application/deployment references and use the same certificate for related manifests. Within one invocation, overlapping explicit and manifest-selected work is coordinated so each source signing operation has one owner and all waiters reuse its result or failure. That coordination is not persisted across commands, and signing is not transactional.
 
-See the [ClickOnce signing guide](docs/clickonce-signing.md) for complete options, filtering, `.deploy` mapping, VSTO archival-copy responsibilities, and practical examples. Maintainers must also follow the [ClickOnce version 2 release-readiness gate](docs/clickonce-release-readiness.md): no package or release containing ClickOnce version 2 may be published until the implementation and documentation are fully integrated and every check in that gate passes.
+See the [ClickOnce signing guide](docs/clickonce-signing.md) for complete options, filtering, `.deploy` mapping, VSTO archival-copy responsibilities, and practical examples.
 
 ## Best Practices
 

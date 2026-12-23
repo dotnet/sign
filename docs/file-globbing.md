@@ -101,6 +101,8 @@ With `--recurse-containers false`, `sign` signs the bundle without opening or si
 
 ## ClickOnce Deployments
 
+This section describes the default ClickOnce version 1 algorithm. For manifest-driven signing, see [ClickOnce version 2](#clickonce-version-2).
+
 Name the `.application` or `.vsto` file at the end of the command. `sign` looks in that file's folder even if the file itself is not signed. The patterns in the text file passed to `--file-list` start in that folder and narrow down which app files and manifests get signed.
 
 For example, to sign this app without signing `ThirdParty.dll.deploy`:
@@ -150,7 +152,7 @@ Exclusions (`!`) win regardless of line order. If `--file-list` points to an emp
 !**/*.Tests.dll
 ```
 
-The package, bundle, and ClickOnce rules above still apply.
+The package and bundle rules above apply alongside the rules for the ClickOnce signing version you select.
 
 The following is supported:
 

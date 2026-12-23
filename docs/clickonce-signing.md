@@ -10,11 +10,11 @@ This guide uses **ClickOnce signing** as the umbrella feature name for both Clic
 
 ClickOnce and VSTO signing require a recent, ideally the latest, .NET Framework on the Windows signing machine. The installed Sign CLI package carries the MSBuild manifest-utility assemblies used by version 2, so it does not require a separate Visual Studio or MSBuild installation. Those packaged assemblies are an intentional run-time dependency: if a required assembly is absent, the operation fails rather than loading a replacement from Visual Studio, the .NET SDK, or a global cache.
 
-## Initial rollout and options
+## Signing versions and options
 
 Omission of `--clickonce-signing-version` selects **version 1**. Explicit `--clickonce-signing-version 1` selects the same legacy algorithm, including recursive directory discovery and Mage-based metadata orchestration. Version 1 permits the historical deployment-only re-signing workflow when the related files are absent, but its recursive discovery can encounter other versions or unrelated manifests.
 
-**Version 2 remains opt-in.** It uses manifest-selected traversal and manifest APIs with the existing programmatic manifest signer, rather than version 1's Mage orchestration. Other signing formats are unchanged. Neither omitted nor explicit version 1 emits a migration/deprecation warning during this rollout. A future warning or default switch is not current behavior.
+**Version 2 is opt-in.** Select it with `--clickonce-signing-version 2`. It follows manifest references and uses manifest APIs with the programmatic manifest signer instead of version 1's Mage orchestration. The selector does not change how other signing formats are handled.
 
 The options are available on `sign code` and its signing-provider subcommands. None has a short alias.
 
