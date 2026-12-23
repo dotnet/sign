@@ -50,7 +50,7 @@ See the [GitHub repository](https://github.com/dotnet/sign) for additional infor
 
 ClickOnce `.application` and VSTO `.vsto` deployment manifests are supported. Opt-in version 2 also supports explicitly specified valid ClickOnce application `.manifest` files; unrelated side-by-side/fusion manifests with the same extension are not treated as ClickOnce.
 
-`--clickonce-signing-version 1|2` accepts only `1` or `2`. Omission selects version 1, preserving legacy recursive discovery and Mage-based metadata orchestration without a migration/deprecation warning during the initial rollout. Specify the option at most once; every repeated occurrence is invalid, even when the values match. Version 2 remains opt-in, follows manifest references, and uses manifest APIs instead of that legacy orchestration. Other signing formats are unchanged.
+`--clickonce-signing-version 1|2` accepts only `1` or `2`. Omission selects version 1, which uses recursive discovery and Mage-based metadata orchestration. Specify the option at most once; repeated occurrences are invalid even when the values match. Opt-in version 2 follows manifest references and uses manifest APIs instead of legacy orchestration. The selector does not change how other signing formats are handled.
 
 With `--clickonce-signing-version 2`, choose at most one dependency option:
 
@@ -63,7 +63,7 @@ Normal user-matched non-ClickOnce inputs still follow their ordinary signing pat
 
 For re-signing across invocations, arrange payload/application/deployment order and use the same certificate for related manifests. When application and deployment manifests are both explicit inputs in one invocation, the application is processed first. Signing an application manifest as-is can invalidate deployment references. Version 2 preserves the VSTO-specific XML subtree in application manifests, but does not implicitly synchronize VSTO's archival deployment copy; copy the signed deployment manifest explicitly if parity is required.
 
-See the [ClickOnce signing guide](https://github.com/dotnet/sign/blob/main/docs/clickonce-signing.md) for examples and migration guidance. Maintainers: no package or release containing ClickOnce version 2 may be published until the implementation and documentation are fully integrated and every [release-readiness check](https://github.com/dotnet/sign/blob/main/docs/clickonce-release-readiness.md) passes.
+See the [ClickOnce signing guide](https://github.com/dotnet/sign/blob/main/docs/clickonce-signing.md) for examples and migration guidance.
 
 ## License
 
