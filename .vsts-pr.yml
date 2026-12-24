@@ -1,6 +1,7 @@
 # Pipeline: https://dev.azure.com/dnceng-public/public/_build?definitionId=231
 
 variables:
+  - template: /eng/common/templates/variables/pool-providers.yml
   - name: _TeamName
     value: DotNetCore
   - name: Build.Repository.Clean
@@ -19,6 +20,8 @@ stages:
 - stage: Build_Windows
   displayName: Build Windows
   jobs:
+  # Tracks the Helix jobs submitted by this stage and publishes their results.
+  - template: /eng/common/core-templates/job/helix-job-monitor.yml
   - template: /eng/common/templates/jobs/jobs.yml
     parameters:
       enableMicrobuild: true
@@ -44,6 +47,8 @@ stages:
           condition: succeeded()
         - template: /eng/pipelines/windows-x64-validation.yml
         - template: /eng/pipelines/windows-arm64-validation.yml
+          parameters:
+            useHelixJobMonitor: true
         - task: PublishTestResults@2
           displayName: 'Publish test results'
           inputs:

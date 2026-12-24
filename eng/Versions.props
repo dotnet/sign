@@ -20,6 +20,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <!-- arcade -->
+    <MicrosoftDotNetHelixJobMonitorVersion>10.0.0-beta.26614.2</MicrosoftDotNetHelixJobMonitorVersion>
     <MicrosoftDotNetSwaggerGeneratorMSBuildVersion>9.0.0-beta.24223.1</MicrosoftDotNetSwaggerGeneratorMSBuildVersion>
     <!-- corefx -->
     <SystemRuntimeInteropServicesRuntimeInformation>4.3.0</SystemRuntimeInteropServicesRuntimeInformation>
