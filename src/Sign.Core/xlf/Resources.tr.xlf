@@ -34,7 +34,7 @@
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestChangedAfterClassification">
         <source>ClickOnce application manifest '{0}' changed or became unreadable after classification. Signing cannot continue.</source>
-        <target state="new">ClickOnce application manifest '{0}' changed or became unreadable after classification. Signing cannot continue.</target>
+        <target state="translated">ClickOnce uygulama bildirimi '{0}', sınıflandırma sonrasında değişti veya okunamaz duruma geldi. İmzalama sürdürülemiyor.</target>
         <note>{NumberedPlaceholder="{0}"} is an input manifest file path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestInvalidTargetPath">
@@ -94,12 +94,12 @@
       </trans-unit>
       <trans-unit id="ClickOnceDeploymentManifestAmbiguousApplicationContexts">
         <source>The ClickOnce application-manifest contexts are ambiguous because selecting one invalidates another's supporting deployment routes: {0}.</source>
-        <target state="new">The ClickOnce application-manifest contexts are ambiguous because selecting one invalidates another's supporting deployment routes: {0}.</target>
+        <target state="translated">ClickOnce uygulama bildirimi bağlamlarından birinin seçilmesi diğerinin destekleyici dağıtım yollarını geçersiz kıldığından bağlamlar belirsiz: {0}.</target>
         <note>{0} is the sorted list of original application manifest paths with mutually invalidating context selections.</note>
       </trans-unit>
       <trans-unit id="ClickOnceDeploymentManifestConflictingApplicationContexts">
         <source>The ClickOnce application manifest '{0}' has incompatible source, destination, or file-mapping contexts in these deployment manifests: {1}.</source>
-        <target state="new">The ClickOnce application manifest '{0}' has incompatible source, destination, or file-mapping contexts in these deployment manifests: {1}.</target>
+        <target state="translated">ClickOnce uygulama bildirimi '{0}', şu dağıtım bildirimlerinde uyumsuz kaynak, hedef veya dosya eşleme bağlamlarına sahip: {1}.</target>
         <note>{0} is the original application manifest path; {1} is the sorted list of original deployment manifest paths.</note>
       </trans-unit>
       <trans-unit id="ClickOnceDeploymentManifestInvalidTargetPath">
@@ -159,12 +159,12 @@
       </trans-unit>
       <trans-unit id="ClickOnceOwnershipCollision">
         <source>Output '{0}' for input '{1}' conflicts with owner '{2}' of signing source '{3}'. Choose a separate output directory or remove the overlapping input.</source>
-        <target state="new">Output '{0}' for input '{1}' conflicts with owner '{2}' of signing source '{3}'. Choose a separate output directory or remove the overlapping input.</target>
+        <target state="translated">Giriş '{1}' için çıkış '{0}', imzalama kaynağı '{3}' sahip '{2}' ile çakışıyor. Ayrı bir çıkış dizini seçin veya çakışan girişi kaldırın.</target>
         <note>{0} is the conflicting destination; {1} is the explicit input owner; {2} is the source owner or ClickOnce publisher; {3} is the protected or published source.</note>
       </trans-unit>
       <trans-unit id="ClickOnceReadOnlySource">
         <source>Cannot modify or sign read-only ClickOnce source '{0}'. Remove its read-only attribute before signing.</source>
-        <target state="new">Cannot modify or sign read-only ClickOnce source '{0}'. Remove its read-only attribute before signing.</target>
+        <target state="translated">Salt okunur ClickOnce kaynak '{0}' değiştirilemiyor veya imzalanamıyor. İmzalamadan önce salt okunur özniteliğini kaldırın.</target>
         <note>{NumberedPlaceholder="{0}"} is the original source file path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceSignatureProviderSigning">
