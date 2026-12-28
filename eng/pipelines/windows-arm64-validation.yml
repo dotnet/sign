@@ -8,6 +8,11 @@ parameters:
   values:
   - Infrastructure
   - Product
+# Submit with the Helix job monitor enabled. The pipeline must include
+# /eng/common/core-templates/job/helix-job-monitor.yml in the same stage.
+- name: useHelixJobMonitor
+  type: boolean
+  default: false
 
 steps:
 - task: CopyFiles@2
@@ -45,8 +50,9 @@ steps:
     & "$(Build.SourcesDirectory)\eng\common\msbuild.ps1" `
       "$(Build.SourcesDirectory)\eng\common\helixpublish.proj" `
       -ci -msbuildEngine dotnet /restore /t:Test `
-      /p:WaitForWorkItemCompletion=true /p:FailOnTestFailure=true `
-      /p:EnableAzurePipelinesReporter=true `
+      /p:WaitForWorkItemCompletion=${{ not(parameters.useHelixJobMonitor) }} /p:FailOnTestFailure=true `
+      /p:EnableAzurePipelinesReporter=${{ not(parameters.useHelixJobMonitor) }} `
+      /p:EnableHelixJobMonitor=${{ parameters.useHelixJobMonitor }} `
       "/bl:$(Build.SourcesDirectory)\artifacts\log\$(_BuildConfig)\WindowsArm64Helix.binlog"
   ${{ if eq(parameters.validationMode, 'Infrastructure') }}:
     displayName: Validate Windows ARM64 infrastructure on Helix
@@ -71,4 +77,5 @@ steps:
       -ValidationMode ${{ parameters.validationMode }}
       -SourceRevisionId $(Build.SourceVersion)
     WorkItemTimeout: '01:00:00'
-    SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+    ${{ if not(parameters.useHelixJobMonitor) }}:
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
