@@ -19,17 +19,17 @@
       </trans-unit>
       <trans-unit id="ClickOnceDependencyOptionsCannotBeCombined">
         <source>The '--no-sign-clickonce-deps' and '--no-update-clickonce-manifest' options cannot be combined.</source>
-        <target state="new">The '--no-sign-clickonce-deps' and '--no-update-clickonce-manifest' options cannot be combined.</target>
+        <target state="translated">'--no-sign-clickonce-deps' 和 '--no-update-clickonce-manifest' 選項不能同時使用。</target>
         <note>{Locked="--no-sign-clickonce-deps", "--no-update-clickonce-manifest"} are option names.</note>
       </trans-unit>
       <trans-unit id="ClickOnceDependencyOptionsRequireVersion2">
         <source>The '--no-sign-clickonce-deps' and '--no-update-clickonce-manifest' options require --clickonce-signing-version 2.</source>
-        <target state="new">The '--no-sign-clickonce-deps' and '--no-update-clickonce-manifest' options require --clickonce-signing-version 2.</target>
+        <target state="translated">'--no-sign-clickonce-deps' 和 '--no-update-clickonce-manifest' 選項需要 --clickonce-signing-version 2。</target>
         <note>{Locked="--no-sign-clickonce-deps", "--no-update-clickonce-manifest", "--clickonce-signing-version", "2"} are option names and an option value.</note>
       </trans-unit>
       <trans-unit id="ClickOnceSigningVersionOptionDescription">
         <source>ClickOnce signing algorithm. Allowed values are '1' (legacy) and '2' (manifest-driven). Defaults to 1. Other signing formats are unchanged.</source>
-        <target state="new">ClickOnce signing algorithm. Allowed values are '1' (legacy) and '2' (manifest-driven). Defaults to 1. Other signing formats are unchanged.</target>
+        <target state="translated">ClickOnce 簽署演算法。允許的值為 '1' (舊版) 和 '2' (資訊清單驅動)。預設值為 1。其他簽署格式維持不變。</target>
         <note>{Locked="ClickOnce", "1", "2"} are a technology name and option values.</note>
       </trans-unit>
       <trans-unit id="ClientIdOptionDescription">
@@ -94,7 +94,7 @@
       </trans-unit>
       <trans-unit id="InvalidClickOnceSigningVersion">
         <source>Invalid value for --clickonce-signing-version. The value must be '1' or '2'.</source>
-        <target state="new">Invalid value for --clickonce-signing-version. The value must be '1' or '2'.</target>
+        <target state="translated">--clickonce-signing-version 的值無效。值必須是 '1' 或 '2'。</target>
         <note>{Locked="--clickonce-signing-version", "1", "2"} are an option name and option values.</note>
       </trans-unit>
       <trans-unit id="InvalidDigestValue">
@@ -164,12 +164,12 @@
       </trans-unit>
       <trans-unit id="NoSignClickOnceDependenciesOptionDescription">
         <source>Update and sign only specified ClickOnce manifests, without signing dependent manifests or payloads. Requires --clickonce-signing-version 2. Cannot be combined with --no-update-clickonce-manifest.</source>
-        <target state="new">Update and sign only specified ClickOnce manifests, without signing dependent manifests or payloads. Requires --clickonce-signing-version 2. Cannot be combined with --no-update-clickonce-manifest.</target>
+        <target state="translated">只更新並簽署指定的 ClickOnce 資訊清單，而不簽署相依的資訊清單或承載。需要 --clickonce-signing-version 2。無法與 --no-update-clickonce-manifest 合併。</target>
         <note>{Locked="ClickOnce", "--clickonce-signing-version", "2", "--no-update-clickonce-manifest"} are a technology name, option names, and an option value.</note>
       </trans-unit>
       <trans-unit id="NoUpdateClickOnceManifestOptionDescription">
         <source>Sign specified ClickOnce manifests without resolving dependencies or updating file information. Requires --clickonce-signing-version 2. Cannot be combined with --no-sign-clickonce-deps.</source>
-        <target state="new">Sign specified ClickOnce manifests without resolving dependencies or updating file information. Requires --clickonce-signing-version 2. Cannot be combined with --no-sign-clickonce-deps.</target>
+        <target state="translated">簽署指定的 ClickOnce 資訊清單，而不解析相依性或更新檔案資訊。需要 --clickonce-signing-version 2。無法與 --no-sign-clickonce-deps 合併。</target>
         <note>{Locked="ClickOnce", "--clickonce-signing-version", "2", "--no-sign-clickonce-deps"} are a technology name, option names, and an option value.</note>
       </trans-unit>
       <trans-unit id="OutputOptionDescription">

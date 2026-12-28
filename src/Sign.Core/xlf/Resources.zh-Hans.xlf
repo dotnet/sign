@@ -34,7 +34,7 @@
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestChangedAfterClassification">
         <source>ClickOnce application manifest '{0}' changed or became unreadable after classification. Signing cannot continue.</source>
-        <target state="new">ClickOnce application manifest '{0}' changed or became unreadable after classification. Signing cannot continue.</target>
+        <target state="translated">ClickOnce 应用程序清单“{0}”在分类后已更改或变得无法读取。签名无法继续。</target>
         <note>{NumberedPlaceholder="{0}"} is an input manifest file path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestInvalidTargetPath">
@@ -94,12 +94,12 @@
       </trans-unit>
       <trans-unit id="ClickOnceDeploymentManifestAmbiguousApplicationContexts">
         <source>The ClickOnce application-manifest contexts are ambiguous because selecting one invalidates another's supporting deployment routes: {0}.</source>
-        <target state="new">The ClickOnce application-manifest contexts are ambiguous because selecting one invalidates another's supporting deployment routes: {0}.</target>
+        <target state="translated">ClickOnce 应用程序清单上下文不明确，因为选择一个上下文会使另一个上下文的支持性部署路径失效: {0}。</target>
         <note>{0} is the sorted list of original application manifest paths with mutually invalidating context selections.</note>
       </trans-unit>
       <trans-unit id="ClickOnceDeploymentManifestConflictingApplicationContexts">
         <source>The ClickOnce application manifest '{0}' has incompatible source, destination, or file-mapping contexts in these deployment manifests: {1}.</source>
-        <target state="new">The ClickOnce application manifest '{0}' has incompatible source, destination, or file-mapping contexts in these deployment manifests: {1}.</target>
+        <target state="translated">ClickOnce 应用程序清单“{0}”在以下部署清单中具有不兼容的源、目标或文件映射上下文: {1}。</target>
         <note>{0} is the original application manifest path; {1} is the sorted list of original deployment manifest paths.</note>
       </trans-unit>
       <trans-unit id="ClickOnceDeploymentManifestInvalidTargetPath">
@@ -159,12 +159,12 @@
       </trans-unit>
       <trans-unit id="ClickOnceOwnershipCollision">
         <source>Output '{0}' for input '{1}' conflicts with owner '{2}' of signing source '{3}'. Choose a separate output directory or remove the overlapping input.</source>
-        <target state="new">Output '{0}' for input '{1}' conflicts with owner '{2}' of signing source '{3}'. Choose a separate output directory or remove the overlapping input.</target>
+        <target state="translated">输入 '{1}' 的输出 '{0}' 与签名源 '{3}' 的所有者 '{2}' 冲突。选择单独的输出目录或删除重叠的输入。</target>
         <note>{0} is the conflicting destination; {1} is the explicit input owner; {2} is the source owner or ClickOnce publisher; {3} is the protected or published source.</note>
       </trans-unit>
       <trans-unit id="ClickOnceReadOnlySource">
         <source>Cannot modify or sign read-only ClickOnce source '{0}'. Remove its read-only attribute before signing.</source>
-        <target state="new">Cannot modify or sign read-only ClickOnce source '{0}'. Remove its read-only attribute before signing.</target>
+        <target state="translated">无法修改或签署只读 ClickOnce 源文件“{0}”。请先移除其只读属性，然后再签名。</target>
         <note>{NumberedPlaceholder="{0}"} is the original source file path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceSignatureProviderSigning">

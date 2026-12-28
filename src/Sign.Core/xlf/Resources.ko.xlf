@@ -34,7 +34,7 @@
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestChangedAfterClassification">
         <source>ClickOnce application manifest '{0}' changed or became unreadable after classification. Signing cannot continue.</source>
-        <target state="new">ClickOnce application manifest '{0}' changed or became unreadable after classification. Signing cannot continue.</target>
+        <target state="translated">분류 후 ClickOnce 응용 프로그램 매니페스트'{0}' 변경되었거나 읽을 수 없게 되었습니다. 서명을 계속할 수 없습니다.</target>
         <note>{NumberedPlaceholder="{0}"} is an input manifest file path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceApplicationManifestInvalidTargetPath">
@@ -94,12 +94,12 @@
       </trans-unit>
       <trans-unit id="ClickOnceDeploymentManifestAmbiguousApplicationContexts">
         <source>The ClickOnce application-manifest contexts are ambiguous because selecting one invalidates another's supporting deployment routes: {0}.</source>
-        <target state="new">The ClickOnce application-manifest contexts are ambiguous because selecting one invalidates another's supporting deployment routes: {0}.</target>
+        <target state="translated">ClickOnce 애플리케이션 매니페스트 컨텍스트가 모호합니다. 컨텍스트 하나를 선택하면 다른 컨텍스트를 지원하는 배포 경로가 무효화됩니다. {0}</target>
         <note>{0} is the sorted list of original application manifest paths with mutually invalidating context selections.</note>
       </trans-unit>
       <trans-unit id="ClickOnceDeploymentManifestConflictingApplicationContexts">
         <source>The ClickOnce application manifest '{0}' has incompatible source, destination, or file-mapping contexts in these deployment manifests: {1}.</source>
-        <target state="new">The ClickOnce application manifest '{0}' has incompatible source, destination, or file-mapping contexts in these deployment manifests: {1}.</target>
+        <target state="translated">ClickOnce 애플리케이션 매니페스트 '{0}'에 호환되지 않는 다음 배포 매니페스트의 원본, 대상 또는 파일 매핑 컨텍스트가 있습니다. {1}</target>
         <note>{0} is the original application manifest path; {1} is the sorted list of original deployment manifest paths.</note>
       </trans-unit>
       <trans-unit id="ClickOnceDeploymentManifestInvalidTargetPath">
@@ -159,12 +159,12 @@
       </trans-unit>
       <trans-unit id="ClickOnceOwnershipCollision">
         <source>Output '{0}' for input '{1}' conflicts with owner '{2}' of signing source '{3}'. Choose a separate output directory or remove the overlapping input.</source>
-        <target state="new">Output '{0}' for input '{1}' conflicts with owner '{2}' of signing source '{3}'. Choose a separate output directory or remove the overlapping input.</target>
+        <target state="translated">입력 '{1}'에 대한 출력 '{0}'이(가) 서명 원본 '{3}'의 소유자 '{2}'과(와) 충돌합니다. 별도의 출력 디렉터리를 선택하거나 겹치는 입력을 제거하세요.</target>
         <note>{0} is the conflicting destination; {1} is the explicit input owner; {2} is the source owner or ClickOnce publisher; {3} is the protected or published source.</note>
       </trans-unit>
       <trans-unit id="ClickOnceReadOnlySource">
         <source>Cannot modify or sign read-only ClickOnce source '{0}'. Remove its read-only attribute before signing.</source>
-        <target state="new">Cannot modify or sign read-only ClickOnce source '{0}'. Remove its read-only attribute before signing.</target>
+        <target state="translated">읽기 전용 ClickOnce 원본 '{0}' 수정하거나 서명할 수 없습니다. 서명하기 전에 읽기 전용 특성을 제거하세요.</target>
         <note>{NumberedPlaceholder="{0}"} is the original source file path.</note>
       </trans-unit>
       <trans-unit id="ClickOnceSignatureProviderSigning">
